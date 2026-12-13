@@ -18,6 +18,7 @@ hr{border:none;border-top:1px solid #ddd;margin:2em 0}
 </style></head><body>
 <h1>一个新的素性判定方法：k-bonacci 根幂和的层级伪素数</h1>
 <p><em>——一个 2005 年手稿想法的展开</em></p>
+<p><strong>Tim Chay</strong>（timchay@qq.com）</p>
 <blockquote>说明：本文源于作者 2005 年 9 月 29 日的手写笔记。手稿提出了多项式 $x^m-x^{m-1}-\cdots-x-1$ 的根幂和恒等式与一类伪素数定义。 本文把其中能证明的结论逐条证明，把与已有文献重合的部分明确标注出处， 把计算观察与猜想同定理分开。凡引用他人定理处均注明来源； 凡本文新证处给出完整证明。</blockquote>
 <h2>摘要</h2>
 <p>对整数 $m\ge 2$，设 $$f_m(x)=x^m-x^{m-1}-x^{m-2}-\cdots-x-1,$$ $\lambda_1,\dots,\lambda_m$ 为其复根，$V_n^{(m)}=\sum_{i=1}^m\lambda_i^n$。 手稿的核心观察是：$1\le n\le m$ 时 $V_n^{(m)}=2^n-1$（梅森数）， 且素数 $p$ 满足 $V_p^{(m)}\equiv1\pmod p$。 由此定义 **$m$ 次伪素数**为满足 $V_q^{(m)}\equiv1\pmod q$ 的合数 $q$， 集合记为 $S_m$。$m=2$ 时这是 Bruckman–Lucas（Dickson）伪素数； 固定 $q$ 而 $m\ge q$ 时条件化为以 2 为底的 Fermat 伪素数条件， 故该层级在 Lucas 伪素数与 Fermat 伪素数之间插值。</p>
@@ -136,7 +137,7 @@ hr{border:none;border-top:1px solid #ddd;margin:2em 0}
 <p>综合成本与强度：$m=3$ 是性价比最高的单层 （7 个伪素数、成本最低）；$m=8$ 是最强单层 （2 个伪素数，且 $p&lt;5000$ 无 Wieferich 型素数， 与 $m=2,11$ 同属无素数幂后门者）， 但成本约为 $m=3$ 的 $(8/3)^2\approx7$ 倍。 须强调样本量小：每层个位数计数受小因子光滑数与 Wieferich 型素数的偶然分布支配， $m=8$ 的领先是否在更大范围保持，需要更大规模枚举验证； 这与 Baillie–PSW 在 $2^{64}$ 以下的确定性 [11, 17] 不在同一量级，本文的层检验定位是结构理论而非实用竞争者。</p>
 <hr>
 <h2>9. 文献综述与定位</h2>
-<p>我们以 tribonacci / tetranacci / k-bonacci / multinacci 与 pseudoprime、power sum、trace、companion matrix 等组合词 多轮检索，并核对 OEIS。结论先行： **未发现 $m\ge3$ 时条件 $V_q^{(m)}\equiv1\pmod q$ 的系统研究或 OEIS 序列**； 手稿的层级观点（固定 $q$ 随 $m$ 变化、在 Dickson 与 Fermat 之间插值） 在所查文献中亦未见。以下是最接近的已有理论，逐一说明关系。</p>
+<p>我们以 tribonacci / tetranacci / k-bonacci / multinacci 与 pseudoprime、power sum、trace、companion matrix 等组合词 多轮检索，并核对 OEIS。结论先行： **未发现 $m\ge3$ 时条件 $V_q^{(m)}\equiv1\pmod q$ 的系统研究**； $m=3$ 的序列已见于 OEIS A371805（Ferreol, 2024，注释中称 tribonacci pseudoprimes）， 与本文枚举逐项一致，$m\ge4$ 未见 OEIS 序列； 手稿的层级观点（固定 $q$ 随 $m$ 变化、在 Dickson 与 Fermat 之间插值） 在所查文献中亦未见。以下是最接近的已有理论，逐一说明关系。</p>
 <h3>9.1 二阶理论：Lucas、Dickson、Bruckman</h3>
 <p>Lucas 序列 $U_n(P,Q),V_n(P,Q)$ 的伪素数理论由 Baillie–Wagstaff [1] 系统化：标准 Lucas 伪素数用 $U_{n-(D/n)}\equiv0\pmod n$；与之并列的 $V_n\equiv P\pmod n$ 型条件称 Dickson 伪素数 （术语可追溯到 Müller–Oswald 1991 年关于 Dickson 伪素数与素性测试的工作 [26]； 现代整理见 Somer–Křížek [13, 14]）。 我们的 $S_2$ 正是 $(P,Q)=(1,-1)$ 的 Dickson 伪素数（但不要求奇数； 由推论 3.6 它自动与 3 互素，枚举中亦无偶数）。 Bruckman 证明 Dickson 伪素数无穷多且有提升 $q\mapsto L_q$ [4]； Lehmer 1964 年证明 Fibonacci 伪素数无穷多 [27]， Kiss–Phong–Lieuwens 1986 年证明同时为 Fibonacci 与 Lucas 伪素数者无穷多 [28]。 Baillie–PSW 测试（强 Fermat 基 2 + 强 Lucas）至今无反例， $2^{64}$ 以下已验证无反例 [11, 17]； 注意它用的不是 Dickson 条件， 但 Baillie–Fiori–Wagstaff 的加强版加入了 Lucas-$V$ 条件 [11]， 与本文迹条件同源。</p>
 <h3>9.2 三阶理论：Perrin 与 Adams–Shanks</h3>
@@ -179,7 +180,7 @@ hr{border:none;border-top:1px solid #ddd;margin:2em 0}
 <p>[17] J. Feitsma and W. Galway, Tables of pseudoprimes and related data （$2^{64}$ 以下以 2 为底伪素数的完整枚举，CECM, Simon Fraser University）； Baillie–PSW 无 $2^{64}$ 以下反例由此并经独立复核得到，见 [11] 的综述。</p>
 <p>[18] R. J. McIntosh and E. L. Roettger, A search for Fibonacci–Wieferich and Wolstenholme primes, <em>Mathematics of Computation</em> 76 (2007), 2087–2094.</p>
 <p>[19] Wall–Sun–Sun prime, Wikipedia 与 PrimeGrid 搜索记录： 无已知例子，搜索排除 $2^{64}$ 以下（2022 年完成）。</p>
-<p>[20] OEIS Foundation, The On-Line Encyclopedia of Integer Sequences: A001567（Poulet 数）, A001608（Perrin 数）, A005845（Bruckman–Lucas 伪素数）, A013998（Perrin 伪素数）, A083070, A212424（Frobenius $(1,-1)$ 伪素数）.</p>
+<p>[20] OEIS Foundation, The On-Line Encyclopedia of Integer Sequences: A001567（Poulet 数）, A001608（Perrin 数）, A005845（Bruckman–Lucas 伪素数）, A013998（Perrin 伪素数）, A083070, A212424（Frobenius $(1,-1)$ 伪素数）, A371805（tribonacci 伪素数，即本文 $S_3$，R. Ferreol, 2024）。</p>
 <p>[21] F. Luca, On the discriminant of the $k$-generalized Fibonacci polynomial, <em>The Fibonacci Quarterly</em> 59 (2021), no. 4, 298–307； 续篇 <em>ibid.</em> 62 (2024), no. 3, 193–200.（判别式公式、根分布。）</p>
 <p>[22] E. P. Miles, Jr., Generalized Fibonacci numbers and associated matrices, <em>American Mathematical Monthly</em> 67 (1960), 745–752.</p>
 <p>[23] H. R. Parks and D. C. Wills, Sums of $k$-bonacci numbers, <em>The Fibonacci Quarterly</em> 61 (2023), no. 2, 129–134. arXiv:2208.01224. （k-bonacci 术语史：Miles 1960、Hoggatt–Bicknell 1973。）</p>

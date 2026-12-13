@@ -507,7 +507,8 @@ Combining cost and strength: $m=3$ offers the best cost-effectiveness as a singl
 ## 9. Literature Review and Positioning
 
 We conducted multiple rounds of searches combining tribonacci / tetranacci / k-bonacci / multinacci with terms such as pseudoprime, power sum, trace, and companion matrix, and cross-checked with the OEIS. Our primary conclusion is:
-**No systematic research or OEIS sequence for the condition $V_q^{(m)}\equiv1\pmod q$ when $m\ge3$ has been found**;
+**No systematic research on the condition $V_q^{(m)}\equiv1\pmod q$ for $m\ge3$ has been found**;
+the $m=3$ sequence itself appears in the OEIS as A371805 (Ferreol, 2024, where the terms are called tribonacci pseudoprimes) and agrees term by term with our enumeration, while no OEIS sequence was found for $m\ge4$;
 nor has the hierarchical perspective of the manuscript (fixing $q$ while varying $m$, interpolating between Dickson and Fermat) appeared in the literature reviewed. The closest existing theories are detailed below, with their relationships explained one by one.
 
 ### 9.1 Second-Order Theory: Lucas, Dickson, Bruckman
@@ -700,7 +701,7 @@ No known examples, search exhausted up to $2^{64}$ (completed in 2022).
 
 [20] OEIS Foundation, The On-Line Encyclopedia of Integer Sequences:
 A001567 (Poulet numbers), A001608 (Perrin numbers), A005845 (Bruckman–Lucas pseudoprimes),
-A013998 (Perrin pseudoprimes), A083070, A212424 (Frobenius $(1,-1)$ pseudoprimes).
+A013998 (Perrin pseudoprimes), A083070, A212424 (Frobenius $(1,-1)$ pseudoprimes), A371805 (tribonacci pseudoprimes, i.e. $S_3$ in this paper, R. Ferreol, 2024).
 
 [21] F. Luca, On the discriminant of the $k$-generalized Fibonacci polynomial,
 *The Fibonacci Quarterly* 59 (2021), no. 4, 298–307;

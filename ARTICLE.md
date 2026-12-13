@@ -673,7 +673,9 @@ $m=8$ 的领先是否在更大范围保持，需要更大规模枚举验证；
 我们以 tribonacci / tetranacci / k-bonacci / multinacci 与
 pseudoprime、power sum、trace、companion matrix 等组合词
 多轮检索，并核对 OEIS。结论先行：
-**未发现 $m\ge3$ 时条件 $V_q^{(m)}\equiv1\pmod q$ 的系统研究或 OEIS 序列**；
+**未发现 $m\ge3$ 时条件 $V_q^{(m)}\equiv1\pmod q$ 的系统研究**；
+$m=3$ 的序列已见于 OEIS A371805（Ferreol, 2024，注释中称 tribonacci pseudoprimes），
+与本文枚举逐项一致，$m\ge4$ 未见 OEIS 序列；
 手稿的层级观点（固定 $q$ 随 $m$ 变化、在 Dickson 与 Fermat 之间插值）
 在所查文献中亦未见。以下是最接近的已有理论，逐一说明关系。
 
@@ -866,7 +868,7 @@ A search for Fibonacci–Wieferich and Wolstenholme primes,
 
 [20] OEIS Foundation, The On-Line Encyclopedia of Integer Sequences:
 A001567（Poulet 数）, A001608（Perrin 数）, A005845（Bruckman–Lucas 伪素数）,
-A013998（Perrin 伪素数）, A083070, A212424（Frobenius $(1,-1)$ 伪素数）.
+A013998（Perrin 伪素数）, A083070, A212424（Frobenius $(1,-1)$ 伪素数）, A371805（tribonacci 伪素数，即本文 $S_3$，R. Ferreol, 2024）。
 
 [21] F. Luca, On the discriminant of the $k$-generalized Fibonacci polynomial,
 *The Fibonacci Quarterly* 59 (2021), no. 4, 298–307；

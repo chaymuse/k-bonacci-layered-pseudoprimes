@@ -1,0 +1,193 @@
+\documentclass[UTF8,11pt]{ctexart}
+\usepackage{amsmath,amssymb,booktabs,geometry,hyperref}
+\geometry{a4paper,margin=2.5cm}
+\title{Jacobi 符号自适应选层：\\ k-bonacci 层级素性检验的计算研究}
+\author{Tim Chay（timchay@qq.com）\\ Independent researcher, China}
+\date{2026-12-13}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+设 $f_m(x)=x^m-x^{m-1}-\cdots-x-1$，$V_n^{(m)}$ 为其根的 $n$ 次幂和。素数 $p$ 满足
+$V_p^{(m)}\equiv1\pmod p$ 对一切 $m\ge2$；合数 $q$ 若满足 $V_q^{(m)}\equiv1\pmod q$
+称为 $m$ 层伪素数。本文提出以 Jacobi 符号 $(D_m/q)$（$D_m$ 为 $\mathrm{disc}(f_m)$
+的无平方因子部分）自适应选择检验层 $m$ 的素性检验方案，给出三种选层规则
+（最小 $m$、双层、最大 $m$），并在 Feitsma 的 $2^{64}$ 内 base-2 强伪素数全表
+（31,894,014 个）上完成验证：最小 $m$ 版仅漏 1 个合数，双层版与最大 $m$ 版零漏网。
+文中分析结构型与偶然型两类失效机制、成本，并提出开放问题：检验全部层
+$m=2..K$（$K\sim c\log q$）是否构成确定性素性判定。
+\end{abstract}
+
+\section{$m$ 层级的由来}
+
+\subsection{2005 年的想法}
+本文的出发点是作者 2005 年的手稿（证明日期 2005-09-29）。对整数 $m\ge2$，考虑
+\begin{equation}
+f_m(x)=x^m-x^{m-1}-\cdots-x-1,
+\end{equation}
+设其根为 $\lambda_1,\dots,\lambda_m$，定义根幂和
+\begin{equation}
+V_n^{(m)}=\sum_{i=1}^m \lambda_i^n,\qquad n\ge0,
+\end{equation}
+以及伴随量
+\begin{equation}
+U_n^{(m)}=\frac12\sum_{i\ne j}\frac{\lambda_i^n-\lambda_j^n}{\lambda_i-\lambda_j}.
+\end{equation}
+$m=2$ 时 $f_2(x)=x^2-x-1$，$V_n^{(2)}$ 是 Lucas 数，$U_n^{(2)}$ 是 Fibonacci 数；
+$m=3$ 时 $V_n^{(3)}$ 是 tribonacci 型序列。手稿的核心观察是：由初等对称函数
+$e_k=(-1)^{k+1}$ 与 Newton 恒等式，
+\begin{equation}
+V_n^{(m)}=2^n-1,\qquad 1\le n\le m,
+\end{equation}
+且 $V_0^{(m)}=m$，递推
+\begin{equation}
+V_{n+m}^{(m)}=V_{n+m-1}^{(m)}+\cdots+V_n^{(m)},\qquad
+V_n^{(m)}=2V_{n-1}^{(m)}-V_{n-m-1}^{(m)},
+\end{equation}
+后者来自 $(x-1)f_m(x)=x^{m+1}-2x^m+1$。每个根满足 $\lambda^m(2-\lambda)=1$，即
+\begin{equation}
+2=\lambda+\lambda^{-m},
+\end{equation}
+所有层被锁在同一条曲线 $\alpha+\beta=2$、$\alpha^m\beta=1$ 上。
+
+\subsection{素性同余与层级伪素数}
+由 Frobenius 作用，素数 $p$ 满足
+\begin{equation}
+V_p^{(m)}\equiv1\pmod p,\qquad V_{-p}^{(m)}\equiv-1\pmod p,\qquad \forall m\ge2.
+\end{equation}
+据此定义 $m$ 层伪素数集
+\begin{equation}
+S_m=\{\text{合数 }q:\ V_q^{(m)}\equiv1\pmod q\}.
+\end{equation}
+固定 $q$、$m\ge q$ 时由 (4) 得 $V_q^{(m)}=2^q-1$，故大 $m$ 层退化为 base-2
+Fermat 检验；$m=2$ 是 Lucas 伪素数（OEIS A005845），$m=3$ 是 tribonacci
+伪素数（A371805）。于是 Lucas、tribonacci、Fermat 是同一层级族的三个点，
+参数 $m$ 称为层。
+
+层级理论的主要结论（见 [1]）：约化引理 $V_{rt}^{(m)}\equiv V_t^{(m)}\pmod r$；
+无平方因子 $q\in S_m$ 当且仅当对每个素因子 $r\mid q$ 有 $V_{q/r}^{(m)}\equiv1\pmod r$；
+阈值定理：无平方因子 Fermat 伪素数 $q$ 通过一切 $m\ge q/p_{\min}$ 层；
+全层判据：$q>1$ 为素数当且仅当 $V_q^{(m)}\equiv1\pmod q$ 对一切 $m\ge2$ 成立；
+而任一固定有限层集都有无穷多同时通过的合数（Grantham 型构造）。
+
+\subsection{两类失效机制}
+单层检验的失效分两类。结构型：$f_m$ 在 $q$ 的每个素因子处完全分裂且 Korselt 型
+同余成立，Chebotarev 密度约 $1/m!$。偶然型：迹碰撞，$q/r$ 落入集合
+$E_{m,r}=\{e:V_e^{(m)}\equiv1\pmod r\}$ 的非结构元素，启发式概率约 $1/q$。
+枚举数据支持此图景：$q<10^7$ 时 $|S_m|$ 对 $m=13,14,15,18,19,20,24,30$
+分别为 $7,9,5,9,8,7,8,6$，不随 $m$ 增大而减少——结构型被 $1/m!$ 压没后，
+剩下与 $m$ 无关的偶然型地板；$m=8$ 的 2 个（192691, 605698）是小样本幸运。
+
+\section{Jacobi 选层方案}
+$D_m$（$m=3..12$，$\mathrm{disc}(f_m)$ 的无平方因子部分）：
+$-11, -563, 599, 205937, -84223, -167398247, 23603429, 249317139869,
+-11325395531, -601139006326619$。
+
+检验（输入奇数 $q$）：先 Fermat 基 2；再按规则选层检 $V_q^{(m)}\equiv1\pmod q$
+（多项式 $x^q\bmod (f_m,q)$ 系数 $a_i$，$V=\sum a_iV_i$，$V_0=m$，$V_i=2^i-1$）：
+\begin{itemize}
+\item 最小 $m$ 版：取最小 $m\in[3,12]$ 使 $(D_m/q)=-1$；无则 $m=8$。
+\item 双层版：取最小两个 $-1$ 层依次检验；不足两个时只检已有层；无则 $m=8$。
+\item 最大 $m$ 版：取最大 $m\in[3,12]$ 使 $(D_m/q)=-1$；无则 $m=8$。
+\end{itemize}
+原理：$(D_m/q)=-1$ 排除 $f_m$ 在 $q$ 的每个素因子处完全分裂（完全分裂
+$\Rightarrow$ 各 Legendre 符号为 $+1$ $\Rightarrow$ Jacobi 为 $+1$），从而排除
+完全分裂型结构失效；剩余为偶然型与部分分裂型。此为启发式而非定理，与 BPSW 的
+Method A* 同源，但选层对象是层级参数 $m$ 本身。
+
+\section{计算结果}
+\subsection{$q<10^9$ 全部 Poulet 数}
+5597 个 base-2 Fermat 伪素数，最小 $m$ 版反例 0；无 $-1$ 层 9 个，$m=8$ 兜底
+全部识别；选层分布 $m=3{:}2180, 4{:}1747, 5{:}846, 6{:}415, 7{:}179, 8{:}118,
+9{:}54, 10{:}30, 11{:}13, 12{:}6$。
+
+\subsection{Feitsma 强伪素数全表（$2^{64}$ 内）}
+数据源 2-SPRP-2-to-64.zip（31,894,014 个，MD5 1bdbd72be1b6e104f8c3d08d05ee6bf4）。
+完整 Poulet 表（118,968,378 个）无存活下载源，故验证限于强伪素数子集。
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+规则 & 反例数 & 无 $-1$ 层 & 说明\\
+\midrule
+最小 $m$ & 1 & 33,050 & 唯一反例见下\\
+双层 & 0 & 33,050 & 恰好一个 $-1$ 层 132,504 个\\
+最大 $m$ & 0 & 33,050 & 选层 $m=12$ 占 15,951,737，$m=11$ 占 7,971,299\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+唯一反例 $q=12072676775759346601=2626021\times875341\times5252041$：
+$-1$ 层为 $m=3,4,5,9$；$m=3$ 通过，$m=4,5,9$ 均不通过。故双层版（第二层
+$m=4$）与最大 $m$ 版（选 $m=9$）均识别之。它是全表中唯一「第一层通过、
+第二层识别」的元素。
+
+选层分布（最小 $m$ 版）：$m=3{:}14{,}914{,}882$, $4{:}8{,}489{,}870$,
+$5{:}4{,}245{,}816$, $6{:}2{,}120{,}620$, $7{:}1{,}061{,}824$,
+$8{:}563{,}781$（含兜底）, $9{:}265{,}329$, $10{:}132{,}485$, $11{:}66{,}251$,
+$12{:}33{,}156$。（最大 $m$ 版）：$m=3{:}28{,}925$, $4{:}62{,}384$,
+$5{:}124{,}143$, $6{:}247{,}975$, $7{:}497{,}834$, $8{:}1{,}030{,}113$,
+$9{:}1{,}993{,}678$, $10{:}3{,}985{,}926$, $11{:}7{,}971{,}299$,
+$12{:}15{,}951{,}737$。
+
+\section{成本}
+本机实测（64 位数，朴素实现）：Fermat 4.6 $\mu$s，Miller-Rabin 7 基 30 $\mu$s，
+单层 $m=3$ 约 55 $\mu$s、$m=4$ 约 90 $\mu$s、$m=8$ 约 160 $\mu$s、$m=12$ 约
+250 $\mu$s。最小 $m$ 版平均约 MR7 的 3 倍，最大 $m$ 版约 8 倍。本方案价值在
+失效机制与 Miller-Rabin/BPSW 独立（作二次筛），不在速度。
+
+\section{限度}
+有限层+有限符号规则必然有无穷多反例（Grantham/CRT 型构造可满足任一符号模式），
+故三种规则均非确定性判据；$2^{64}$ 内零反例是经验证据。全表验证只覆盖强伪素数
+子集。Jacobi 排除结构型为启发式：部分分裂情形未被排除。
+
+\section{开放问题}
+注意：本节的 $m$ 不是第 2 节 Jacobi 方案选定的单个（或两个）$m$。以下三个猜想
+中 $K=c\log q$ 随 $q$ 增长，层数无界，与有限规则必然有反例不矛盾；三者一个比
+一个强（检验越少、断言越强）。偶数 $q$ 与小素因子单独试除处理。
+
+\textbf{猜想 1（Fermat 基 2 + 全部层）}：存在常数 $c>0$，使检验 Fermat 基 2
+与全部层 $m=2..K$（$K=c\log q$）构成确定性素性判定。
+
+\textbf{猜想 2（Fermat 基 2 + Jacobi 选层）}：存在常数 $c>0$，使检验 Fermat
+基 2 与全部 Jacobi $-1$ 层 $\{m\le K=c\log q:\ (D_m/q)=-1\}$ 构成确定性素性判定。
+
+\textbf{猜想 3（Jacobi 选层）}：存在常数 $c>0$，使只检验全部 Jacobi $-1$ 层
+$\{m\le K=c\log q:\ (D_m/q)=-1\}$ 即构成确定性素性判定。
+
+猜想 3 $\Rightarrow$ 猜想 2 $\Rightarrow$ 猜想 1。Jacobi 选层只检约一半层，
+且 $(D_m/q)=-1$ 先验排除 $f_m$ 在每个素因子处完全分裂；Fermat 基 2 是
+$m\to\infty$ 的极限层，成本可忽略，保留它使猜想与 Feitsma 表验证口径一致。
+
+启发式支持：结构型反例需在全部所检层上通过；完全分裂密度
+$\prod_{m\le K}1/m!\approx\exp(-(K^2/2)\log K)$，$K=c\log q$ 时远小于 $1/q$，
+$q$ 以下期望无合格素因子。偶然型通过全部 $K$ 层概率约 $q^{-K}$。
+计算证据：通过 Fermat+层 $2..3$ 的最小合数为 $40{,}710{,}226{,}261$
+（$r(3r-2)$ 族）；该族 $r<3\times10^6$ 中通过层 $2..4$ 者为 0。证明障碍：
+Chebotarev 最小分裂素数的有效界（Galois 闭包次数 $\prod m!$ 巨大）、Howe 型
+部分分裂 Korselt 条件、迹分布均匀性的严格化。与 AKS 的差距在于无多项式恒等式
+强制。若猜想成立，将给出与 AKS 同量级（约 $O(\log^4 q)$）而结构迥异的
+确定性多项式时间素性判定。
+
+\begin{thebibliography}{9}
+\bibitem{chay} T. Chay, A New Primality Test: Layered Pseudoprimes from
+k-bonacci Root Power Sums, Zenodo, doi:10.5281/zenodo.25142478, 2026.
+\bibitem{grantham} J. Grantham, There are infinitely many Perrin pseudoprimes,
+J. Number Theory 130 (2010).
+\bibitem{howe} E. Howe, Higher-order Carmichael numbers, Math. Comp. 69 (2000),
+1711--1719.
+\bibitem{bfw} R. Baillie, A. Fiori, S. Wagstaff, Strengthening the Baillie-PSW
+primality test, Math. Comp. 90 (2021), 1931--1955.
+\bibitem{pomerance} C. Pomerance, Are there counter-examples to the Baillie-PSW
+primality test?, 1984.
+\bibitem{fg} A. Fiori, N. Gheisari, Counting Frobenius pseudoprimes,
+arXiv:2503.17330, 2025.
+\bibitem{feitsma} J. Feitsma, base-2 pseudoprimes below $2^{64}$ (table),
+arranged by W. Galway.
+\end{thebibliography}
+
+\section*{AI 使用披露}
+本文计算与写作由 Muse（Meta AI）实质协助，Feitsma 全表运行由 WorkBuddy 免费模型
+执行、关键项经独立复核；作者对全部内容负责。
+
+\end{document}

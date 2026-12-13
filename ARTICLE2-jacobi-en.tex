@@ -60,17 +60,15 @@ not speed. Finite rules necessarily have infinitely many counterexamples;
 zero below $2^{64}$ is empirical, covering strong pseudoprimes only.
 \section{Open problems}
 Here $m$ is not the single layer selected in Section 2; $K=c\log q$ grows with $q$.
-Even $q$ and small factors are handled by trial division. Four conjectures,
+Even $q$ and small factors are handled by trial division. Three conjectures,
 each stronger than the previous:
-\textbf{Conjecture 1} (Fermat + all layers): for some $c>0$, Fermat base 2 plus
-all layers $m=2..K$, $K=c\log q$, is deterministic.
-\textbf{Conjecture 2} (Fermat + Jacobi layers): for some $c>0$, Fermat base 2 plus
+\textbf{Conjecture 1} (Fermat + Jacobi layers): for some $c>0$, Fermat base 2 plus
 all Jacobi $-1$ layers $\{m\le K=c\log q:(D_m/q)=-1\}$ is deterministic.
-\textbf{Conjecture 3} (Jacobi layers): for some $c>0$, the Jacobi $-1$ layers
+\textbf{Conjecture 2} (Jacobi layers): for some $c>0$, the Jacobi $-1$ layers
 alone are deterministic.
 
-\textbf{Conjecture 4} (loglog single layer): for some constant $c>0$ (author's intuition: $c\le3$), Fermat base 2 plus the single Jacobi $-1$ layer closest to $c\ln\ln q$ (fallback $m=8$) is deterministic.
-Stronger than Conjecture 3 (one layer, not $\approx K/2$). Evidence: zero
+\textbf{Conjecture 3} (loglog single layer): for some constant $c>0$ (author's intuition: $c\le3$), Fermat base 2 plus the single Jacobi $-1$ layer closest to $c\ln\ln q$ (fallback $m=8$) is deterministic.
+Stronger than Conjecture 2 (one layer, not $\approx K/2$). Evidence: zero
 counterexamples on Feitsma's full strong-pseudoprime table; zero misses on all
 Poulet numbers below $10^8$; 12 constructed 125-digit genuine $m=3$ structural
 pseudoprimes all detected at the selected layer ($m=4$--$7$); a sample of 76,061,306 random 125-digit odd numbers (about 2 hours) had all 531,922 primes pass Fermat and the selected layer, with no composite missed (Fermat passers in random samples are genuine primes, so this is trivially correct; hard-case evidence comes from the constructed examples). Complexity:
@@ -82,7 +80,7 @@ implementation; at present an empirical regularity without proof. The target
 layer grows unboundedly (slowly) with $q$, so no conflict with finite-rule
 counterexample theorems.
 
-Conjecture 4 $\Rightarrow$ 3 $\Rightarrow$ 2 $\Rightarrow$ 1. Heuristics: complete-splitting
+Conjecture 3 $\Rightarrow$ 2 $\Rightarrow$ 1. Heuristics: complete-splitting
 density $\prod_{m\le K}1/m!\approx\exp(-(K^2/2)\log K)\ll1/q$; accidental
 passage $\approx q^{-K}$. Smallest composite passing Fermat and layers $2..3$ is
 $40{,}710{,}226{,}261$; none in its family ($r<3\times10^6$) passes $2..4$.

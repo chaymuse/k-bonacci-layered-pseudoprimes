@@ -7,7 +7,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $f_m(x)=x^m-x^{m-1}-\cdots-x-1$ and $V_n^{(m)}$ be the $n$-th power sum of its roots. Every prime $p$ satisfies $V_p^{(m)}\equiv1\pmod p$ for all $m\ge2$; a composite $q$ with $V_q^{(m)}\equiv1\pmod q$ is an $m$-th layer pseudoprime. We propose selecting the testing layer $m$ adaptively via the Jacobi symbol $(D_m/q)$, $D_m$ the squarefree part of $\mathrm{disc}(f_m)$, with three rules (smallest $m$, two layers, largest $m$), verified on Feitsma's table of all base-2 strong pseudoprimes below $2^{64}$ (31,894,014 numbers): smallest-$m$ misses exactly one composite; two-layer and largest-$m$ miss none. We analyse structural versus accidental failure, costs, and state three open conjectures of increasing strength.
+Let $f_m(x)=x^m-x^{m-1}-\cdots-x-1$ and $V_n^{(m)}$ be the $n$-th power sum of its roots. Every prime $p$ satisfies $V_p^{(m)}\equiv1\pmod p$ for all $m\ge2$; a composite $q$ with $V_q^{(m)}\equiv1\pmod q$ is an $m$-th layer pseudoprime. We propose selecting the testing layer $m$ adaptively via the Jacobi symbol $(D_m/q)$, $D_m$ the squarefree part of $\mathrm{disc}(f_m)$, with four rules (smallest $m$, two layers, largest $m$, loglog), verified on Feitsma's table of all base-2 strong pseudoprimes below $2^{64}$ (31,894,014 numbers): smallest-$m$ misses exactly one composite; two-layer, largest-$m$ and loglog miss none. We analyse structural versus accidental failure, costs, and state three open conjectures of increasing strength.
 \end{abstract}
 \section{Origin of the layer hierarchy}
 The starting point is the author's 2005 manuscript (proof dated 2005-09-29). For $m\ge2$,
@@ -34,7 +34,7 @@ $D_m$ ($m=3..12$): $-11,-563,599,205937,-84223,-167398247,23603429,249317139869,
 Test odd $q$: Fermat base 2, then $V_q^{(m)}\equiv1\pmod q$ at selected layers
 ($x^q\bmod(f_m,q)=\sum a_ix^i$, $V=\sum a_iV_i$, $V_0=m$, $V_i=2^i-1$):
 smallest $m\in[3,12]$ with $(D_m/q)=-1$ (fallback $m=8$); two smallest such
-(fewer if unavailable); or largest such. $(D_m/q)=-1$ excludes complete splitting
+(fewer if unavailable); largest such; or loglog: the $-1$ layer closest to $\ln\ln q$ (ties to smaller). $(D_m/q)=-1$ excludes complete splitting
 modulo every prime factor of $q$, hence completely-split structural failure.
 Heuristic, in the spirit of Baillie-PSW Method A*, adapting the layer index itself.
 \section{Computational results}
@@ -47,10 +47,11 @@ Rule & Counterexamples & No $-1$ layer & Notes\\\midrule
 Smallest $m$ & 1 & 33,050 & unique counterexample below\\
 Two layers & 0 & 33,050 & exactly one $-1$ layer: 132,504\\
 Largest $m$ & 0 & 33,050 & $m=12$ chosen 15,951,737; $m=11$: 7,971,299\\
+Loglog & 0 & 33,050 & single layer; differs from smallest-$m$ on 7,403,328 entries\\
 \bottomrule\end{tabular}\end{center}
 Unique counterexample $q=12072676775759346601=2626021\times875341\times5252041$:
 $-1$ layers $m=3,4,5,9$; passes $m=3$, fails $m=4,5,9$, hence detected by the
-two-layer and largest-$m$ rules.
+two-layer and largest-$m$ rules. The loglog rule differs from smallest-$m$ in-table only when $q>e^{e^{3.5}}\approx2.409\times10^{14}$ and $(D_3/q)=(D_4/q)=-1$ (choosing $m=4$ over $3$); the unique counterexample lies in this class, so a single loglog layer already misses none. Empirical, not a theorem; non-strong Poulet numbers untested.
 \section{Cost and limitations}
 Measured (64-bit, naive): Fermat 4.6 $\mu$s, Miller-Rabin-7 30 $\mu$s, layer
 $m=3$ $\approx$55 $\mu$s, $m=4$ $\approx$90 $\mu$s, $m=8$ $\approx$160 $\mu$s,
@@ -59,7 +60,7 @@ not speed. Finite rules necessarily have infinitely many counterexamples;
 zero below $2^{64}$ is empirical, covering strong pseudoprimes only.
 \section{Open problems}
 Here $m$ is not the single layer selected in Section 2; $K=c\log q$ grows with $q$.
-Even $q$ and small factors are handled by trial division. Three conjectures,
+Even $q$ and small factors are handled by trial division. Four conjectures,
 each stronger than the previous:
 \textbf{Conjecture 1} (Fermat + all layers): for some $c>0$, Fermat base 2 plus
 all layers $m=2..K$, $K=c\log q$, is deterministic.
@@ -67,7 +68,22 @@ all layers $m=2..K$, $K=c\log q$, is deterministic.
 all Jacobi $-1$ layers $\{m\le K=c\log q:(D_m/q)=-1\}$ is deterministic.
 \textbf{Conjecture 3} (Jacobi layers): for some $c>0$, the Jacobi $-1$ layers
 alone are deterministic.
-Conjecture 3 $\Rightarrow$ 2 $\Rightarrow$ 1. Heuristics: complete-splitting
+
+\textbf{Conjecture 4} (loglog single layer): Fermat base 2 plus the single
+Jacobi $-1$ layer closest to $\ln\ln q$ (fallback $m=8$) is deterministic.
+Stronger than Conjecture 3 (one layer, not $\approx K/2$). Evidence: zero
+counterexamples on Feitsma's full strong-pseudoprime table; zero misses on all
+Poulet numbers below $10^8$; 12 constructed 125-digit genuine $m=3$ structural
+pseudoprimes all detected at the selected layer ($m=4$--$7$); a sample of 76,061,306 random 125-digit odd numbers (about 2 hours) had all 531,922 primes pass Fermat and the selected layer, with no composite missed (Fermat passers in random samples are genuine primes, so this is trivially correct; hard-case evidence comes from the constructed examples). Complexity:
+ring dimension $m\approx\ln\ln q$, $\log q$ exponentiation steps, $m^2$
+multiplications per step, total $\tilde O(\log^3 q)$, versus AKS
+$\tilde O(\log^6 q)$ (improved versions; Lenstra--Pomerance similar). If true
+and provable, a deterministic test three $\log$ factors below AKS with a simple
+implementation; at present an empirical regularity without proof. The target
+layer grows unboundedly (slowly) with $q$, so no conflict with finite-rule
+counterexample theorems.
+
+Conjecture 4 $\Rightarrow$ 3 $\Rightarrow$ 2 $\Rightarrow$ 1. Heuristics: complete-splitting
 density $\prod_{m\le K}1/m!\approx\exp(-(K^2/2)\log K)\ll1/q$; accidental
 passage $\approx q^{-K}$. Smallest composite passing Fermat and layers $2..3$ is
 $40{,}710{,}226{,}261$; none in its family ($r<3\times10^6$) passes $2..4$.

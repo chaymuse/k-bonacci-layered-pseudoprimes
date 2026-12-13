@@ -16,7 +16,7 @@ For an integer $m\ge 2$, let
 $$f_m(x)=x^m-x^{m-1}-x^{m-2}-\cdots-x-1,$$
 let $\lambda_1,\dots,\lambda_m$ be its complex roots, and let $V_n^{(m)}=\sum_{i=1}^m\lambda_i^n$. The core observation of the manuscript is that $V_n^{(m)}=2^n-1$ (Mersenne numbers) for $1\le n\le m$, and that prime numbers $p$ satisfy $V_p^{(m)}\equiv1\pmod p$. Based on this, an **$m$-th order pseudoprime** is defined as a composite number $q$ satisfying $V_q^{(m)}\equiv1\pmod q$, and the set is denoted by $S_m$. When $m=2$, these are the Bruckman–Lucas (Dickson) pseudoprimes. When $q$ is fixed and $m\ge q$, the condition reduces to the Fermat pseudoprime condition to base 2; thus, this hierarchy interpolates between Lucas pseudoprimes and Fermat pseudoprimes.
 
-This paper proves: (i) The reduction lemma $V_{rt}\equiv V_t\pmod r$ ($r$ prime), from which membership for squarefree $q$ can be determined prime-factor by prime-factor; (ii) The threshold theorem: squarefree Fermat pseudoprimes to base 2, $q$, necessarily belong to $S_m$ when $m\ge q/p_{\min}$ ($p_{\min}$ is the smallest prime factor), which significantly advances the trivial threshold $m\ge q$ and is sharp for $q=341$; (iii) The prime power criterion $p^k\in S_m\iff V_{p^{k-1}}\equiv1\pmod{p^k}$, based on the Euler trace congruence $\operatorname{tr}A^{p^k}\equiv\operatorname{tr}A^{p^{k-1}}\pmod{p^k}$, for which we give an elementary proof via counting closed walk orbits; in particular, $p^2\in S_m$ is a Wieferich-type condition $V_p\equiv1\pmod{p^2}$, which for $m=2$ is the Wall–Sun–Sun prime problem; (iv) A complete parity classification. Citing Grantham's theorem on the infinitude of Frobenius pseudoprimes, we deduce that $S_m$ is infinite for every fixed $m$, and that the set of composite numbers simultaneously passing any finite number of $m$'s is also infinite; however, no composite number simultaneously passes for all $m$ (Theorem 4.4): taking prime factors $r\mid q$ and $t=q/r$, the levels $m=t-1$ and $m=t-2$ already contradict each other. This yields a strict primality criterion: $q>1$ is prime if and only if $V_q^{(m)}\equiv1\pmod q$ holds for all $m\ge 2$; composite numbers fail at large $m$ levels if they are not Poulet numbers, and fail at the $m=t-1$ or $m=t-2$ levels if they are Poulet numbers. This is a theoretical criterion rather than a practical algorithm (requiring checking a number of levels growing with $q$), and its value lies in unifying Dickson pseudoprimes, layered pseudoprimes, and Fermat pseudoprimes under the same family of congruence conditions. Computationally, we enumerate all $m$-th order pseudoprimes below $10^6$ for $m=2,\dots,12$: there are 86 for $m=2$, and only 2–13 per level for $m\ge 3$, with $m=8$ having the fewest (2). Literature searches reveal no systematic study of this trace congruence hierarchy for $m\ge 3$; the closest existing theories are Dickson pseudoprimes, Perrin pseudoprimes, Gurak's higher-order linear recurrence pseudoprimes, and Grantham's Frobenius pseudoprimes, which are compared with our results one by one.
+This paper proves: (i) The reduction lemma $V_{rt}\equiv V_t\pmod r$ ($r$ prime), from which membership for squarefree $q$ can be determined prime-factor by prime-factor; (ii) The threshold theorem: squarefree Fermat pseudoprimes to base 2, $q$, necessarily belong to $S_m$ when $m\ge q/p_{\min}$ ($p_{\min}$ is the smallest prime factor), which significantly advances the trivial threshold $m\ge q$ and is sharp for $q=341$; (iii) The prime power criterion $p^k\in S_m\iff V_{p^{k-1}}\equiv1\pmod{p^k}$, based on the Euler trace congruence $\mathrm{tr}A^{p^k}\equiv\mathrm{tr}A^{p^{k-1}}\pmod{p^k}$, for which we give an elementary proof via counting closed walk orbits; in particular, $p^2\in S_m$ is a Wieferich-type condition $V_p\equiv1\pmod{p^2}$, which for $m=2$ is the Wall–Sun–Sun prime problem; (iv) A complete parity classification. Citing Grantham's theorem on the infinitude of Frobenius pseudoprimes, we deduce that $S_m$ is infinite for every fixed $m$, and that the set of composite numbers simultaneously passing any finite number of $m$'s is also infinite; however, no composite number simultaneously passes for all $m$ (Theorem 4.4): taking prime factors $r\mid q$ and $t=q/r$, the levels $m=t-1$ and $m=t-2$ already contradict each other. This yields a strict primality criterion: $q>1$ is prime if and only if $V_q^{(m)}\equiv1\pmod q$ holds for all $m\ge 2$; composite numbers fail at large $m$ levels if they are not Poulet numbers, and fail at the $m=t-1$ or $m=t-2$ levels if they are Poulet numbers. This is a theoretical criterion rather than a practical algorithm (requiring checking a number of levels growing with $q$), and its value lies in unifying Dickson pseudoprimes, layered pseudoprimes, and Fermat pseudoprimes under the same family of congruence conditions. Computationally, we enumerate all $m$-th order pseudoprimes below $10^6$ for $m=2,\dots,12$: there are 86 for $m=2$, and only 2–13 per level for $m\ge 3$, with $m=8$ having the fewest (2). Literature searches reveal no systematic study of this trace congruence hierarchy for $m\ge 3$; the closest existing theories are Dickson pseudoprimes, Perrin pseudoprimes, Gurak's higher-order linear recurrence pseudoprimes, and Grantham's Frobenius pseudoprimes, which are compared with our results one by one.
 
 **Keywords**: $k$-bonacci polynomial; root power sum; pseudoprime; Dickson pseudoprime; Frobenius pseudoprime; Euler trace congruence; Wieferich prime
 
@@ -41,7 +41,7 @@ The manuscript also calculated third- and fourth-order sign-variant recurrence t
 Throughout the paper, $m\ge 2$ is an integer,
 $$f_m(x)=x^m-x^{m-1}-\cdots-x-1,\qquad
 V_n^{(m)}=\sum_{i=1}^m\lambda_i^n\ \ (n\ge0),$$
-where $\lambda_i$ are the complex roots of $f_m$ (proven below to be distinct). The superscript $(m)$ is omitted when no confusion arises. $V_n$ is an integer: it equals $\operatorname{tr}(A_m^n)$ of the companion matrix $A_m$, and also satisfies the recurrence
+where $\lambda_i$ are the complex roots of $f_m$ (proven below to be distinct). The superscript $(m)$ is omitted when no confusion arises. $V_n$ is an integer: it equals $\mathrm{tr}(A_m^n)$ of the companion matrix $A_m$, and also satisfies the recurrence
 $$V_{n+m}=V_{n+m-1}+\cdots+V_{n+1}+V_n\qquad(n\ge0).\tag{1.2}$$
 $f_m$ is the **$k$-bonacci polynomial** ($k$-generalized Fibonacci polynomial) in the literature: $k$-generalized Fibonacci numbers were introduced by Miles in 1960, and the term "$k$-bonacci" appeared at least as early as 1973 in the work of Hoggatt and Bicknell [22, 23]. Its positive real root is a Pisot number, all other roots lie within the unit circle, and $f_m$ is irreducible over $\mathbb Q$ [21].
 
@@ -120,10 +120,10 @@ then $\sum_i\frac1{1-\lambda_ix}=m-\frac{xD'(x)}{D(x)}$,
 and the numerator is $mD-xD'=m-(m-1)x-\cdots-x^{m-1}$ (the $x^m$ terms cancel out). ∎
 
 The discriminant has a closed form (a known formula cited by Luca [21]):
-$$\operatorname{disc}(f_m)=(-1)^{\binom{m+1}{2}-1}\,
+$$\mathrm{disc}(f_m)=(-1)^{\binom{m+1}{2}-1}\,
 \frac{2^{m+1}m^m-(m+1)^{m+1}}{(m-1)^2}.\tag{2.3}$$
-For example, $\operatorname{disc}(f_2)=5$, $\operatorname{disc}(f_3)=-44$,
-$\operatorname{disc}(f_4)=-563$, $\operatorname{disc}(f_5)=2^4\cdot599$.
+For example, $\mathrm{disc}(f_2)=5$, $\mathrm{disc}(f_3)=-44$,
+$\mathrm{disc}(f_4)=-563$, $\mathrm{disc}(f_5)=2^4\cdot599$.
 We only need squarefreeness, for which we give an elementary proof:
 
 **Proposition 2.5.** $f_m$ has no multiple roots; $f_m$ and $f_k$ of distinct orders ($m\ne k$) share no common roots.
@@ -141,7 +141,7 @@ and the right-hand side by $\frac{m+2}{m+1}\le\frac43$), a contradiction.
 If $\lambda$ is a common root of $f_m$ and $f_k$ ($m>k$),
 then $\lambda^m(2-\lambda)=\lambda^k(2-\lambda)=1$ implies $\lambda^{m-k}=1$,
 so $|\lambda|=1$ and $|2-\lambda|=|\lambda|^{-m}=1$,
-which forces $\operatorname{Re}\lambda=1$, i.e., $\lambda=1$, contradicting $f_m(1)\ne0$. ∎
+which forces $\mathrm{Re}\lambda=1$, i.e., $\lambda=1$, contradicting $f_m(1)\ne0$. ∎
 
 ### 2.3 $U_n$ and Negative Indices in the Manuscript
 
@@ -160,7 +160,7 @@ which is precisely why the Lucas pseudoprime theory uses $U_{n-(D/n)}$ rather th
 The main thread of this paper is $V_n$; $U_n$ is merely introduced here for completeness.
 
 Negative indices: $\prod\lambda_i=(-1)^{m+1}$, and the determinant of the companion matrix is $\pm1$,
-so $V_{-n}=\operatorname{tr}(A_m^{-n})$ are also integers,
+so $V_{-n}=\mathrm{tr}(A_m^{-n})$ are also integers,
 and $V_{-1}=\sum\lambda_i^{-1}=e_{m-1}/e_m=-1$.
 
 ---
@@ -258,7 +258,7 @@ $p_{\min}$ be its smallest prime factor. Then $q\in S_m$ for all $m\ge q/p_{\min
 *Proof.* By Corollary 3.3, it suffices to prove $V_{q/r}^{(m)}\equiv1\pmod r$ for each prime factor $r\mid q$.
 $r\ge p_{\min}$ gives $q/r\le q/p_{\min}\le m$,
 so by Theorem 2.1, $V_{q/r}^{(m)}=2^{q/r}-1$ (as an integer equality).
-Let $d=\operatorname{ord}_r(2)$ (since $q$ is odd, $r$ is odd, and the order is well-defined).
+Let $d=\mathrm{ord}_r(2)$ (since $q$ is odd, $r$ is odd, and the order is well-defined).
 $q$ being a Fermat pseudoprime gives $2^{q-1}\equiv1\pmod r$, i.e., $d\mid q-1$;
 Fermat's Little Theorem gives $d\mid r-1$.
 Thus $q\equiv1\pmod d$ and $r\equiv1\pmod d$,
@@ -296,7 +296,7 @@ Take a prime factor $r\mid q$, and set $t=q/r\ge3$.
 Lemma 3.2 gives $V_t^{(m)}\equiv V_q^{(m)}\equiv1\pmod r$ for all $m$.
 Take $m=t-1\ge2$: by Theorem 2.1,
 $V_t^{(t-1)}=V_{m+1}=2^{m+1}-m-2=2^t-t-1$.
-On the other hand, $2^t\equiv2\pmod r$: set $d=\operatorname{ord}_r(2)$,
+On the other hand, $2^t\equiv2\pmod r$: set $d=\mathrm{ord}_r(2)$,
 the Poulet condition modulo $r$ gives $d\mid q-1$, and Fermat's Little Theorem gives $d\mid r-1$,
 so $q\equiv r\equiv1\pmod d$ and $\gcd(r,d)=1$,
 whence $t=q/r\equiv1\pmod d$.
@@ -338,8 +338,8 @@ whereas in the level test no number passes for all levels, but any finite combin
 ### 5.1 Elementary Proof of Euler Trace Congruences
 
 **Theorem 5.1 (Euler Trace Congruence).** For any integer matrix $A$, prime $p$, and $k\ge1$:
-$$\operatorname{tr}\big(A^{p^k}\big)\equiv\operatorname{tr}\big(A^{p^{k-1}}\big)\pmod{p^k}.\tag{5.1}$$
-More generally, the trace sequence $a_n=\operatorname{tr}(A^n)$ satisfies the Gauss congruence
+$$\mathrm{tr}\big(A^{p^k}\big)\equiv\mathrm{tr}\big(A^{p^{k-1}}\big)\pmod{p^k}.\tag{5.1}$$
+More generally, the trace sequence $a_n=\mathrm{tr}(A^n)$ satisfies the Gauss congruence
 $\sum_{d\mid n}\mu(n/d)a_d\equiv0\pmod n$.
 
 This is a known result: Arnold originally posed it as a conjecture,
@@ -355,15 +355,15 @@ $x\equiv y\pmod{p^{t-1}}\Rightarrow x^p\equiv y^p\pmod{p^t}$
 $(x-y)^p$ is divisible by $p^{p(t-1)}$, and $p(t-1)\ge t$),
 setting $x=a^{p^{t-1}},y=a^{p^{t-2}}$.
 
-$\operatorname{tr}(A^n)=\sum_{i_1,\dots,i_n}a_{i_1i_2}\cdots a_{i_ni_1}$
+$\mathrm{tr}(A^n)=\sum_{i_1,\dots,i_n}a_{i_1i_2}\cdots a_{i_ni_1}$
 is the weight sum of closed walks of length $n$. The cyclic shift group $C_n$ acts on the walks,
 walks in the same orbit have equal weight, and the orbit size equals the minimal period $d\mid n$ of the walk.
 A walk with period exactly $d$ is obtained by repeating a primitive walk of length $d$ $n/d$ times,
 with weight $w^{n/d}$ ($w$ is the integer weight of the primitive block).
 Grouping by rotation equivalence classes $[w]$ of primitive walks gives:
-$$\operatorname{tr}(A^n)=\sum_{d\mid n}\ d\sum_{[w]\text{ primitive},\,|w|=d} w^{n/d}.\tag{5.2}$$
+$$\mathrm{tr}(A^n)=\sum_{d\mid n}\ d\sum_{[w]\text{ primitive},\,|w|=d} w^{n/d}.\tag{5.2}$$
 The Gauss congruence follows from this via Möbius inversion
-($\sum_{d\mid n}\mu(n/d)\operatorname{tr}(A^d)
+($\sum_{d\mid n}\mu(n/d)\mathrm{tr}(A^d)
 =n\sum_{[w]\text{ primitive},|w|=n}w$).
 Taking the difference of (5.2) for $n=p^k$ and $n=p^{k-1}$:
 the contribution of levels with period $p^j\ (j<k)$ is
@@ -377,7 +377,7 @@ the contribution of the level with period $p^k$ is $p^k\sum w$. Summing them yie
 $$p^k\in S_m\iff V_{p^{k-1}}^{(m)}\equiv1\pmod{p^k}.\tag{5.3}$$
 In particular, $p^2\in S_m\iff V_p^{(m)}\equiv1\pmod{p^2}$.
 
-*Proof.* Since $V_n=\operatorname{tr}(A_m^n)$,
+*Proof.* Since $V_n=\mathrm{tr}(A_m^n)$,
 Theorem 5.1 gives $V_{p^k}\equiv V_{p^{k-1}}\pmod{p^k}$,
 while the definition of $p^k\in S_m$ is $V_{p^k}\equiv1\pmod{p^k}$.∎
 

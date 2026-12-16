@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,geometry,hyperref}
+\setmainfont{DejaVu Serif}
+\geometry{margin=2.5cm}
+\title{Residue Structure of $k$-Bonacci Root Power Sums and the Limits of Factorisation}
+\author{Tim Chay (Independent researcher)}\date{16 December 2026}
+\begin{document}\maketitle
+\section{Abstract}
+
+Let $f_m(x)=x^m-x^{m-1}-\cdots-x-1$, let $V_n^{(m)}$ be the sum of the
+n-th powers of its roots, and put $r_m(N)=V_N^{(m)}$-1 mod N. We
+describe how the residue $r_m(N)$ behaves as the layer m varies:
+the component modulo a prime divisor p freezes, once $m\ge N/p$,
+to a Fermat-type residue; an odd prime factor p is exposed if and only
+if $ord_p(2)$ divides N/p or N/p-1; consequently the natural
+"fingerprint" typically misses the largest prime factor,
+and $|\mathrm{finger}|\le2$ is not equivalent to $\omega(N)\le2$. For a
+semiprime N=pq, the first difference $X_m=D_m-2D_{m+1}$, where $D_m$ is
+congruent to $r_m(N)-(2^N-2)$ modulo N, is divisible by q for (p-1)/$2\le m\le p-2$,
+and the threshold (p-1)/2 is sharp: just below it, for
+p/$3\le m\le (p-3)/2$, $X_m$ has an explicit non-zero closed
+form. The method therefore yields a
+structural criterion rather than an efficient factorisation
+algorithm: its cost is O~($2^{L/2})$ with L=$log_2$ N, worse than Pollard's rho.
+This note is about structure and limits; it does not claim a
+new factorisation algorithm.
+
+Keywords: k-Bonacci polynomial; root power sums; pseudoprimes;
+residue freezing; factor exposure
+
+Related work. The prime congruence $G_p=G_1$ (mod p) for root
+power sums is classical for generalised Lucas integer
+sequences (Lucas's 1878 work on the Perrin sequence and
+Bisht's extension to arbitrary order; see the survey by
+Cooper and Somer [1]). For m=2, the condition $V_q=1$ (mod q)
+defines the Dickson pseudoprimes (definition due to
+Rotkiewicz; see Somer and K\v{r}\'{\i}\v{z}ek [2]); for m=3 these are the
+Tribonacci pseudoprimes (OEIS A371805 [3]; cf. the Lucas
+pseudoprimes A005845 and the Perrin pseudoprimes A013998,
+whose least example 271441 was found by Adams and Shanks in
+1982 [10]). Frobenius pseudoprimes with respect to a
+polynomial were systematised by Grantham [4]; see
+Crandall and Pomerance [5] for background. The layered
+framework is developed in the author's preprint [6].
+Periodicity of linear recurrences modulo m goes back to
+Wall [9] for the Fibonacci sequence (Pisano periods);
+the present freezing is in the layer m, not in the index. The
+present note does not revisit that primality theory; it
+studies the residue $r_m(N)$ as a function of m and the
+factorisation limits that follow.
+
+\section{1. Notation and a binomial expansion}
+
+Write $f_m(x)=x^m-$...-x-1 with roots $\lambda_i$,
+$V_n^{(m)}$=sum $\lambda_i^n$ and $r_m(N)=V_N^{(m)}$-1 mod N. Let p|N
+be a prime divisor and s=N/p.
+
+Lemma 1 (binomial expansion). For $n\ge 1$ and $m\ge 2$,
+\[V_n^{(m)}=2^n-1+\sum_{\substack{k\ge1\\k(m+1)\le n}}(-1)^k\frac{n}{k}\binom{n-km-1}{k-1}2^{\,n-k(m+1)}.\]
+
+Proof. $\sum_{n\ge 1}$ $V_n$ $t^n/n$ = -log(1-t-...-$t^m)$
+= -log(1-2t+$t^{m+1})+log(1-t)$; expand and compare
+coefficients. QED
+
+Lemma 2 (reduction). $V_N^{(m)}$=$V_s^{(m)}$ (mod p), where s=N/p.
+
+Proof. In Lemma 1 with n=N=ps, only the terms with p|k
+survive modulo p, and Lucas's theorem [5] reduces them to
+the expansion of $V_s$. QED
+
+Lemma 3 (freezing). For $m\ge s$, $V_s^{(m)}$=$2^s-1$ (the initial
+segment), so $r_m(N)=2^s-2$ (mod p) and $r_m(N)+1=2^s-1$
+(mod p).
+
+\section{2. The stable tail and factor exposure}
+
+Theorem 1 (stable tail). If N is squarefree, then for
+$m\ge N/spf(N)$ the residue $r_m(N)$ is constantly equal to the
+Fermat residue ($2^N-2)$ mod N; the threshold N/spf(N) (the largest proper divisor) is
+sufficient; it is not in general the first such m. The
+congruence at m=N/spf(N) was verified for all 830
+composites N<1000.
+
+Proof. For each p|N and $m\ge N/p$, Lemmas 2 and 3 give
+$r_m=2^{N/p}-2$ (mod p); since N is squarefree,
+$2^N=2^{N/p}$ (mod p) because N-N/p=(N/p)(p-1). Hence
+$r_m=2^N-2$ (mod p) for every p, and the claim follows by
+the Chinese remainder theorem. The threshold need not be first: accidental earlier
+equality is common (752 of the 830 composites below 1000
+already agree at some smaller m). With squared factors
+agreement can also start earlier (N=60 at m=20<30). QED
+
+Theorem 2 (exposure criterion). For an odd prime p|N and $m\ge s=N/p$:
+p divides $r_m(N)$ iff $ord_p(2)$ divides s-1;
+p divides $r_m(N)+1$ iff $ord_p(2)$ divides s.
+
+Proof. By Lemma 3, $r_m=2(2^{s-1}-1)$ and $r_m+1=2^s-1$
+(mod p). QED
+
+Corollary. Exposure depends only on the divisibility
+relation between $ord_p(2)$ and s, not on m (once $m\ge s)$.
+Small prime factors are exposed often because $ord_p(2)$ is
+small and likely to divide s or s-1. For p=2, $r_m$ is
+even in the frozen range $m\ge\lceil N/2\rceil$ (not for all m: N=6,
+m=2 gives $r_m=5)$, so 2 is still always exposed via
+that range.
+
+\section{3. The fingerprint and its limits}
+
+Define finger(N) as the union over $m\ge 2$ of the prime
+factors (proper part) of gcd($r_m$,N) and gcd($r_m+1$,N). A
+natural question is whether $|\mathrm{finger}(N)|\le2$ is equivalent
+to N having at most two distinct prime factors. The answer
+is no. Counterexamples (measured for N<300, m<60):
+N=66=2*3*11 has finger={2,3}; likewise 138, 174, 190,
+222, 246, 258, 282 and 290 — nine cases with $\omega(N)=3$ (three
+distinct prime factors) but $|\mathrm{finger}|=2$; these are all
+such cases in the range.
+
+Theorem 2 explains the mechanism: for the largest prime
+factor q, s=N/q is smallest while $ord_q(2)$ is typically
+much larger than s, so q is frequently not exposed — the
+fingerprint typically misses the largest prime factor.
+For 66, q=11, s=6 and $ord_11(2)=10$ divides neither 6 nor 5.
+
+Proposition 3 (summary). (i) finger(N) is contained
+in the set of prime divisors of N (no false positives).
+(ii) $ord_p(2)$|s or $ord_p(2)$|s-1 is sufficient for
+p in finger(N) (the range $m\ge s)$; accidental exposure for
+m<s has probability of order 1/p. (iii) |finger| reflects
+only the small prime factors and cannot distinguish
+$\omega(N)\le2$ from omega(N)>=3. Shared-factor detection via
+fingerprint intersection is valid (no false positives),
+with recall limited by the missed largest factor.
+
+\section{4. A first-difference certificate for semiprimes and the (p-1)/2 floor}
+
+We now push the freezing mechanism of Section 2 to
+semiprimes, obtaining a structural criterion and its sharp
+boundary. Let N=pq with p<q odd primes,
+$D_m=V_N^{(m)}$-$2^N+1$ (congruent to $r_m(N)-(2^N-2)$ mod N) and $X_m=D_m-2D_{m+1}$.
+
+Theorem 4 (reduction identity modulo q).
+$D_m=V_p^{(m)}$+1-$2^p$ (mod q).
+
+Proof. Apply Lemma 1 with n=N=pq; $D_m$ is the sum of the
+terms $k\ge 1$. In the local ring $Z_(q)$: if q does not divide
+k, the factor pq/k has q-adic valuation at least 1 and the
+term vanishes mod q; if k=jq, Lucas's theorem [5] gives
+C(q(p-jm)-1,jq-1)=C(p-jm-1,j-1) (mod q) and $2^{qB}=2^B$
+(mod q), so the term becomes
+$(-1)^j(p/j)\binom{p-jm-1}{j-1}2^{p-j(m+1)}$. Summing gives
+$V_p^{(m)}$+1-$2^p$. QED
+
+Remark. The component modulo q depends only on the small
+factor p, not on q itself (except as modulus); symmetrically
+$D_m=V_q^{(m)}$+1-$2^q$ (mod p).
+
+Theorem 5 (difference certificate). Let $p\ge 5$. If
+(p-1)/$2\le m\le p-2$
+then $X_m=0$ (mod q), so gcd($X_m$,N) is q or N (it is q
+unless p also divides $X_m$, an accidental event avoided by
+trying another m in the interval (m-1, unless m is the left endpoint); note m=p-1
+is the fixed hole of Theorem 6(a)).
+
+Proof. By Theorem 4 it suffices to evaluate
+$E_m=V_p^{(m)}$+1-$2^p$. For (p-1)/$2\le m\le p-2$, Lemma 1 has only
+the k=1 term and $E_m=-p$*$2^{p-m-1}$; $E_{p-1}=-p$ and $E_m=0$
+for $m\ge p$. Hence $E_m=2E_{m+1}$ on the stated interval and
+$X_m=0$ (mod q). QED
+
+Corollary (single-point probe). For a balanced semiprime
+($q\le 4p$, say), m near sqrt(N)/2 lies in the interval above,
+so one evaluation of $D_m$ and $D_{m+1}$ followed by a gcd
+exposes q (or accidentally returns N). Evaluation costs
+O~(m log N) by the Bostan-Mori algorithm [7], for a total
+of O~($2^{L/2})$: the same order as trial division and with
+worse constants than Pollard's rho [8] at $2^{L/4}$. This is
+not polynomial-time factorisation.
+
+Theorem 6 (the floor is sharp).
+(a) m=p-1 is a fixed hole: $X_{p-1}=-p$, non-zero mod q.
+(b) For m=(p-3)/2 (p>5): $X_m=2p$, non-zero mod q.
+(c) For $p\ge 7$ and p/$3\le m\le (p-5)/2$:
+$X_m=p(p-2m+1)2^{p-2m-4}$ (mod q), non-zero.
+
+Proof. In this range Lemma 1 has the k=1 and k=2 terms,
+$E_m=-p$*$2^{p-m-1}+(p/2)(p-2m-1)2^{p-2m-2}$; subtracting
+gives the formula. QED
+
+Remark. For m<p/3 the terms $k\ge 3$ enter and the measured
+hit rate is of random order 1/q (728 three-term small-
+coefficient combinations near m=p/3 gave hit/baseline
+0.98-1.00). Thus (p-1)/2 is a structural floor for this
+first-order operator, not a measured coincidence. Fixed-
+order linear operators can improve only the constant
+(framework judgement; a general lower bound is not proved
+here).
+
+Numerical check. For all 4371 pairs of odd primes p<q<500,
+Theorem 5 on its interval and Theorem 6(a),(b),(c) held
+without exception.
+
+\section{5. Conclusions and limits}
+
+Proved: residue freezing (Theorem 1), the exposure
+criterion (Theorem 2), the fingerprint limits (Theorem 3),
+and the difference certificate with its sharp floor
+(Theorems 4-6). Measured: the stable-tail congruence
+at the threshold for all 830 composites below 1000; random-order hits for m<p/3; the
+difference method slower than trial division and rho by
+factors $10^4-10^7$. Not claimed: minimality of the
+threshold in Theorem 1; a lower bound for
+general fixed-order linear certificates. In short, this is
+a result about residue structure and the limits of
+factorisation, not a new efficient factorisation algorithm;
+polynomial-time general factorisation remains open.
+
+\section{Acknowledgements and AI use}
+
+This work grew out of the author's 2005 handwritten notes.
+AI tools (Muse, WorkBuddy and DeepSeek) assisted with
+computation, drafting and proof checking; all statements
+were checked by the author, who is responsible for the
+content.
+
+\begin{thebibliography}{10}
+\bibitem{r1} C. Cooper and L. Somer, Lucas ($a_1$,$a_2$,...,$a_k=1)$
+Sequences and Pseudoprimes, Congressus Numerantium 201
+(2010), 55-76 (Proceedings of the 13th International
+Conference on Fibonacci Numbers and Their Applications).
+\bibitem{r2} L. Somer and M. K\v{r}\'{\i}\v{z}ek, Frobenius, Lucas, and Dickson
+Pseudoprimes, Fibonacci Quarterly 60(4), 2022, 325-343.
+\bibitem{r3} OEIS Foundation, A371805 (Tribonacci pseudoprimes),
+A005845, A013998, https://oeis.org.
+\bibitem{r4} J. Grantham, Frobenius Pseudoprimes, Mathematics of
+Computation 70(234), 2000, 873-891.
+\bibitem{r5} R. Crandall and C. Pomerance, Prime Numbers: A
+Computational Perspective, 2nd ed., Springer, 2005.
+(Lucas's theorem, pseudoprimes and factorisation
+background.)
+\bibitem{r6} T. Chay, A New Primality Test: Layered Pseudoprimes
+from k-Bonacci Root Power Sums, Zenodo,
+doi:10.5281/zenodo.25142478, 2026.
+\bibitem{r7} A. Bostan and R. Mori, A Simple and Fast Algorithm for
+Computing the N-th Term of a Linearly Recurrent Sequence,
+Proceedings of the SIAM Symposium on Simplicity in
+Algorithms (SOSA 2021), 118-132; arXiv:2008.08822.
+\bibitem{r8} J. M. Pollard, A Monte Carlo Method for Factorization,
+BIT Numerical Mathematics 15(3), 1975, 331-334.
+\bibitem{r9} D. D. Wall, Fibonacci Series Modulo m, Amer. Math.
+Monthly 67(6), 1960, 525-532.
+\bibitem{r10} W. W. Adams and D. Shanks, Strong Primality Tests
+That Are Not Sufficient, Mathematics of Computation 39
+(1982), 255-300.
+\end{thebibliography}
+\end{document}

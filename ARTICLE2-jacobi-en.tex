@@ -1,13 +1,14 @@
 \documentclass[11pt]{article}
-\usepackage{amsmath,amssymb,booktabs,geometry,hyperref}
-\geometry{a4paper,margin=2.5cm}
+\usepackage{amsmath,amssymb,geometry}
+\newcommand{\url}[1]{\texttt{#1}}
+\geometry{a4paper,margin=2.2cm}
 \title{Jacobi-Symbol Adaptive Layer Selection:\\ A Computational Study of k-bonacci Layered Primality Testing}
 \author{Tim Chay (timchay@qq.com)\\ Independent researcher, China}
-\date{13 December 2026}
+\date{13 December 2026; revised 17 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $f_m(x)=x^m-x^{m-1}-\cdots-x-1$ and $V_n^{(m)}$ be the $n$-th power sum of its roots. Every prime $p$ satisfies $V_p^{(m)}\equiv1\pmod p$ for all $m\ge2$; a composite $q$ with $V_q^{(m)}\equiv1\pmod q$ is an $m$-th layer pseudoprime. We propose selecting the testing layer $m$ adaptively via the Jacobi symbol $(D_m/q)$, $D_m$ the squarefree part of $\mathrm{disc}(f_m)$, with four rules (smallest $m$, two layers, largest $m$, loglog), verified on Feitsma's table of all base-2 strong pseudoprimes below $2^{64}$ (31,894,014 numbers): smallest-$m$ misses exactly one composite; two-layer, largest-$m$ and loglog miss none. We analyse structural versus accidental failure, costs, and state three open conjectures of increasing strength.
+Let $f_m(x)=x^m-x^{m-1}-\cdots-x-1$ and $V_n^{(m)}$ be the $n$-th power sum of its roots. Every prime $p$ satisfies $V_p^{(m)}\equiv1\pmod p$ for all $m\ge2$; a composite $q$ with $V_q^{(m)}\equiv1\pmod q$ is an $m$-th layer pseudoprime. We propose selecting the testing layer $m$ adaptively via the Jacobi symbol $(D_m/q)$, $D_m$ the squarefree part of $\mathrm{disc}(f_m)$, with four rules (smallest $m$, two layers, largest $m$, loglog), verified on Feitsma's table of all base-2 strong pseudoprimes below $2^{64}$ (31,894,014 numbers): smallest-$m$ misses exactly one composite; two-layer, largest-$m$ and loglog miss none. We analyse structural versus accidental failure, costs, and state three open conjectures, with the square and empty-selection cases made explicit.
 \end{abstract}
 \section{Origin of the layer hierarchy}
 The starting point is the author's 2005 manuscript (proof dated 2005-09-29). For $m\ge2$,
@@ -21,7 +22,7 @@ V_{n+m}^{(m)}=V_{n+m-1}^{(m)}+\cdots+V_n^{(m)},\quad V_n^{(m)}=2V_{n-1}^{(m)}-V_
 and every root satisfies $\lambda^m(2-\lambda)=1$, i.e. $2=\lambda+\lambda^{-m}$.
 Primes satisfy $V_p^{(m)}\equiv1\pmod p$ for all $m\ge2$. Layer pseudoprimes
 $S_m=\{\text{composite }q:V_q^{(m)}\equiv1\pmod q\}$ unify Lucas ($m=2$, A005845),
-tribonacci ($m=3$, A371805) and Fermat ($m\ge q$) pseudoprimes. Known results [1]:
+tribonacci ($m=3$, A371805) and Fermat ($m\ge q$) pseudoprimes. The sequences themselves are classical: Noe and Vos Post tabulated prime \emph{terms} of the Fibonacci and Lucas $n$-step sequences for $n\le100$ \cite{noe}; the object here is instead the congruence $V_q^{(m)}\equiv1\pmod q$ and its pseudoprimes. Known results [1]:
 reduction $V_{rt}^{(m)}\equiv V_t^{(m)}\pmod r$; threshold theorem (squarefree Fermat
 pseudoprime $q$ passes all $m\ge q/p_{\min}$); all-layer criterion ($q$ prime iff
 all layers pass); infinitude for any fixed finite layer set.
@@ -30,7 +31,7 @@ $\approx1/m!$) or accidental (trace collision, heuristic probability $\approx1/q
 Counts $|S_m\cap[1,10^7]|$ for $m=13,14,15,18,19,20,24,30$ are $7,9,5,9,8,7,8,6$:
 an $m$-independent accidental floor.
 \section{Jacobi layer selection}
-$D_m$ ($m=3..12$): $-11,-563,599,205937,-84223,-167398247,23603429,249317139869,-11325395531,-601139006326619$.
+$D_m$ ($m=3..12$): $-11$, $-563$, $599$, $205937$, $-84223$, $-167398247$, $23603429$, $249317139869$, $-11325395531$, $-601139006326619$.
 Test odd $q$: Fermat base 2, then $V_q^{(m)}\equiv1\pmod q$ at selected layers
 ($x^q\bmod(f_m,q)=\sum a_ix^i$, $V=\sum a_iV_i$, $V_0=m$, $V_i=2^i-1$):
 smallest $m\in[3,12]$ with $(D_m/q)=-1$ (fallback $m=8$); two smallest such
@@ -42,13 +43,13 @@ Below $10^9$, all 5,597 Poulet numbers pass the smallest-$m$ rule with
 0 counterexamples; 9 have no $-1$ layer, all caught by $m=8$.
 On Feitsma's strong pseudoprime table below $2^{64}$ (31,894,014 numbers,
 MD5 1bdbd72be1b6e104f8c3d08d05ee6bf4; complete Poulet table unavailable):
-\begin{center}\begin{tabular}{llll}\toprule
-Rule & Counterexamples & No $-1$ layer & Notes\\\midrule
+\begin{center}\small\begin{tabular}{llll}\hline
+Rule & Counterexamples & No $-1$ layer & Notes\\\hline
 Smallest $m$ & 1 & 33,050 & unique counterexample below\\
 Two layers & 0 & 33,050 & exactly one $-1$ layer: 132,504\\
 Largest $m$ & 0 & 33,050 & $m=12$ chosen 15,951,737; $m=11$: 7,971,299\\
 Loglog & 0 & 33,050 & single layer; differs from smallest-$m$ on 7,403,328 entries\\
-\bottomrule\end{tabular}\end{center}
+\hline\end{tabular}\end{center}
 Unique counterexample $q=12072676775759346601=2626021\times875341\times5252041$:
 $-1$ layers $m=3,4,5,9$; passes $m=3$, fails $m=4,5,9$, hence detected by the
 two-layer and largest-$m$ rules. The loglog rule differs from smallest-$m$ in-table only when $q>e^{e^{3.5}}\approx2.409\times10^{14}$ and $(D_3/q)=(D_4/q)=-1$ (choosing $m=4$ over $3$); the unique counterexample lies in this class, so a single loglog layer already misses none. Empirical, not a theorem; non-strong Poulet numbers untested.
@@ -60,15 +61,27 @@ not speed. Finite rules necessarily have infinitely many counterexamples;
 zero below $2^{64}$ is empirical, covering strong pseudoprimes only.
 \section{Open problems}
 Here $m$ is not the single layer selected in Section 2; $K=c\log q$ grows with $q$.
-Even $q$ and small factors are handled by trial division. Three conjectures,
-each stronger than the previous:
+Three preconditions, omitted in the first version, are part of every test below:
+(i) even $q$ and small prime factors are removed by trial division to a fixed
+bound; (ii) a perfect-square check (integer square root) rejects squares
+outright; (iii) if the selected set of $-1$ layers is empty, the fallback layer
+$m=8$ is tested instead of declaring $q$ prime vacuously. Condition (ii) is
+essential, not cosmetic: for a perfect square $q=r^2$ the Jacobi symbol
+$(D_m/q)=(D_m/r)^2\in\{0,1\}$ for every $m$, so no $-1$ layer exists at all and
+a layers-only test with no fallback is vacuous on squares. In particular
+$q=1093^2$ and $q=3511^2$ (the known Wieferich squares) pass Fermat base 2 and
+have no $-1$ layer; they are caught by the square check, and also by the
+fallback layer, since $V_q^{(8)}\not\equiv1\pmod q$ in both cases (recomputed
+directly). The same remark applies to the finite rules of Section 2, whose
+$m=8$ fallback already covers this case in practice.
 \textbf{Conjecture 1} (Fermat + Jacobi layers): for some $c>0$, Fermat base 2 plus
-all Jacobi $-1$ layers $\{m\le K=c\log q:(D_m/q)=-1\}$ is deterministic.
+all Jacobi $-1$ layers $\{m\le K=c\log q:(D_m/q)=-1\}$ (fallback $m=8$ if
+empty), with the preconditions above, is deterministic.
 \textbf{Conjecture 2} (Jacobi layers): for some $c>0$, the Jacobi $-1$ layers
-alone are deterministic.
+alone (fallback $m=8$ if empty), with the preconditions above, are deterministic.
 
 \textbf{Conjecture 3} (loglog single layer): for some constant $c>0$ (author's intuition: $c\le3$), Fermat base 2 plus the single Jacobi $-1$ layer closest to $c\ln\ln q$ (fallback $m=8$) is deterministic.
-Stronger than Conjecture 2 (one layer, not $\approx K/2$). Evidence: zero
+Conjecture 3 tests one layer where Conjectures 1--2 test $\approx K/2$, but it keeps Fermat base 2, which Conjecture 2 drops; hence Conjecture 3 and Conjecture 2 are incomparable as stated, neither implying the other. Evidence: zero
 counterexamples on Feitsma's full strong-pseudoprime table; zero misses on all
 Poulet numbers below $10^8$; 12 constructed 125-digit genuine $m=3$ structural
 pseudoprimes all detected at the selected layer ($m=4$--$7$); a sample of 76,061,306 random 125-digit odd numbers (about 2 hours) had all 531,922 primes pass Fermat and the selected layer, with no composite missed (Fermat passers in random samples are genuine primes, so this is trivially correct; hard-case evidence comes from the constructed examples). Complexity:
@@ -80,7 +93,7 @@ implementation; at present an empirical regularity without proof. The target
 layer grows unboundedly (slowly) with $q$, so no conflict with finite-rule
 counterexample theorems.
 
-Conjecture 3 $\Rightarrow$ 2 $\Rightarrow$ 1. Heuristics: complete-splitting
+Implications (with the common preconditions and fallback above): Conjecture 2 $\Rightarrow$ Conjecture 1, since Conjecture 1 only adds Fermat base 2; and Conjecture 3 $\Rightarrow$ Conjecture 1 for all large $q$, since the single loglog layer then lies below $K=c\log q$ and is among the layers Conjecture 1 tests (small $q$ are absorbed by trial division). No implication between Conjectures 2 and 3 is claimed. The first version's chain ``3 $\Rightarrow$ 2 $\Rightarrow$ 1'' was incorrect. Heuristics: complete-splitting
 density $\prod_{m\le K}1/m!\approx\exp(-(K^2/2)\log K)\ll1/q$; accidental
 passage $\approx q^{-K}$. Smallest composite passing Fermat and layers $2..3$ is
 $40{,}710{,}226{,}261$; none in its family ($r<3\times10^6$) passes $2..4$.
@@ -88,11 +101,12 @@ Obstacles: effective Chebotarev bounds, Howe-type partial splitting, trace
 equidistribution. If true: deterministic $O(\log^4 q)$ test, unlike AKS.
 \begin{thebibliography}{9}
 \bibitem{chay} T. Chay, A New Primality Test: Layered Pseudoprimes from k-bonacci Root Power Sums, Zenodo, doi:10.5281/zenodo.25142478, 2026.
-\bibitem{grantham} J. Grantham, There are infinitely many Perrin pseudoprimes, J. Number Theory 130 (2010).
+\bibitem{grantham} J. Grantham, There are infinitely many Perrin pseudoprimes, J. Number Theory 130 (2010), 1117--1128.
 \bibitem{howe} E. Howe, Higher-order Carmichael numbers, Math. Comp. 69 (2000), 1711--1719.
 \bibitem{bfw} R. Baillie, A. Fiori, S. Wagstaff, Strengthening the Baillie-PSW primality test, Math. Comp. 90 (2021), 1931--1955.
-\bibitem{pomerance} C. Pomerance, Are there counter-examples to the Baillie-PSW primality test?, 1984.
+\bibitem{pomerance} C. Pomerance, Are there counter-examples to the Baillie-PSW primality test?, unpublished note, 1984, \url{https://pseudoprime.com/dopo.pdf}.
 \bibitem{fg} A. Fiori, N. Gheisari, Counting Frobenius pseudoprimes, arXiv:2503.17330, 2025.
+\bibitem{noe} T.~D. Noe and J.~Vos Post, Primes in Fibonacci $n$-step and Lucas $n$-step sequences, J. Integer Sequences 8 (2005), Article 05.4.4.
 \bibitem{feitsma} J. Feitsma, base-2 pseudoprimes below $2^{64}$ (table), arranged by W. Galway.
 \end{thebibliography}
 \section*{AI-use disclosure}

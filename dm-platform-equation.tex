@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=2.4cm}
+\title{$D_m$ 平台方程}
+\author{Tim Chay}
+\date{2026 年 12 月 25 日}
+\begin{document}
+\maketitle
+
+固定整数 $N\ge 2$，层数 $m\ge 2$ 为自变量。
+
+\paragraph{幂和定义}
+设 $\lambda_1,\dots,\lambda_m$ 是方程
+\begin{equation}
+x^m-x^{m-1}-\cdots-x-1=0
+\end{equation}
+的根，定义
+\begin{equation}
+V_N^{(m)}=\sum_{i=1}^{m}\lambda_i^{N},\qquad
+D_m(N)=V_N^{(m)}-2^{N}+1.
+\end{equation}
+
+\paragraph{组合定义}
+$V_N^{(m)}$ 等于长度 $N$ 的二元循环串中，
+不含 $m$ 个连续 $0$ 的串的个数；
+$2^N-1-V_N^{(m)}$ 等于含 $m$ 个连续 $0$ 的非零循环串个数。
+并且
+\begin{equation}
+D_m(N)=N\cdot S(m),\qquad
+S(m)=\sum_{j\ge1}\frac{(-1)^j}{j}
+\binom{N-jm-1}{j-1}2^{\,N-j(m+1)},
+\end{equation}
+求和到 $j\le N/(m+1)$ 为止。
+
+\paragraph{平台方程}
+$N$ 为素数时 $D_m(N)\equiv0\pmod N$ 对一切 $m$ 成立。
+$N$ 为合数时，记最小平台层为 $m_0$，则
+\begin{equation}
+D_m(N)\equiv0\pmod N
+\iff S(m)\in\mathbb{Z}
+\qquad\text{对一切 } m\ge m_0 \text{ 成立},
+\end{equation}
+且
+\begin{equation}
+m_0=\frac{N}{\operatorname{spf}(N)},\qquad
+\operatorname{spf}(N)=\frac{N}{m_0},
+\end{equation}
+其中 $\operatorname{spf}(N)$ 是 $N$ 的最小素因子。
+
+因此，\textbf{因数分解相当于解这个方程}：
+求出最小平台层 $m_0$，即得 $N$ 的最小素因子
+$\operatorname{spf}(N)=N/m_0$。
+
+\end{document}

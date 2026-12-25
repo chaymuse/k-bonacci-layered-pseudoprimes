@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=2.4cm}
+\title{The $D_m$ Platform Equation}
+\author{Tim Chay}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+
+Fix an integer $N\ge 2$, with the layer $m\ge 2$ as variable.
+
+\paragraph{Power-sum definition}
+Let $\lambda_1,\dots,\lambda_m$ be the roots of
+\begin{equation}
+x^m-x^{m-1}-\cdots-x-1=0,
+\end{equation}
+and define
+\begin{equation}
+V_N^{(m)}=\sum_{i=1}^{m}\lambda_i^{N},\qquad
+D_m(N)=V_N^{(m)}-2^{N}+1.
+\end{equation}
+
+\paragraph{Combinatorial definition}
+$V_N^{(m)}$ is the number of binary cyclic strings of length $N$
+with no $m$ consecutive zeros;
+$2^N-1-V_N^{(m)}$ is the number of nonzero cyclic strings
+containing a run of $m$ consecutive zeros. Moreover,
+\begin{equation}
+D_m(N)=N\cdot S(m),\qquad
+S(m)=\sum_{j\ge1}\frac{(-1)^j}{j}
+\binom{N-jm-1}{j-1}2^{\,N-j(m+1)},
+\end{equation}
+the sum running over $j\le N/(m+1)$.
+
+\paragraph{The platform equation}
+If $N$ is prime, $D_m(N)\equiv0\pmod N$ for every $m$.
+If $N$ is composite, let $m_0$ be the least platform layer. Then
+\begin{equation}
+D_m(N)\equiv0\pmod N
+\iff S(m)\in\mathbb{Z}
+\qquad\text{for all } m\ge m_0,
+\end{equation}
+and
+\begin{equation}
+m_0=\frac{N}{\operatorname{spf}(N)},\qquad
+\operatorname{spf}(N)=\frac{N}{m_0},
+\end{equation}
+where $\operatorname{spf}(N)$ is the smallest prime factor of $N$.
+
+Hence \textbf{factorization is equivalent to solving this equation}:
+finding the least platform layer $m_0$ gives the smallest prime
+factor $\operatorname{spf}(N)=N/m_0$.
+
+\end{document}
